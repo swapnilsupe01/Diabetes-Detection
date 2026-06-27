@@ -1,0 +1,110 @@
+body {
+  font-family: 'Quicksand', sans-serif;
+  background: #f9fafc;
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  width: 95%;
+  margin: auto;
+  padding: 40px 0;
+  text-align: center;
+}
+
+h1 {
+  color: #4f46e5;
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  border-bottom: 3px solid #4f46e5;
+  display: inline-block;
+  padding-bottom: 10px;
+}
+
+.grid {
+  display: grid;
+   grid-template-columns: repeat(2, 1fr); 
+   justify-items: center;
+  gap: 25px;
+  margin-top: 30px;
+}
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr; /* 📱 Mobile: 1 card per row */
+  }
+}
+
+.card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+.card:hover {
+  transform: scale(1.05);
+}
+
+.card img {
+  width: 100%;
+  height: 250px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.card h2 {
+  color: #4f46e5;
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 14px;
+  color: #555;
+  margin-top: 10px;
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 100;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.85);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  width: 80%;
+  max-width: 800px;
+  border-radius: 10px;
+}
+
+.close {
+  position: absolute;
+  top: 20px;
+  right: 40px;
+  font-size: 35px;
+  color: white;
+  cursor: pointer;
+}
+
+.download-icon {
+  position: absolute;
+  top: 20px;
+  left: 40px;
+  color: white;
+  font-size: 30px;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.download-icon:hover {
+  color: #00ffcc;
+}
+

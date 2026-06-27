@@ -1,0 +1,87 @@
+/* ------------------------- */
+/* Hero Section - Pink Background */
+/* ------------------------- */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+  /* ✅ Pink gradient background */
+  background: linear-gradient(135deg, #f472b6, #ec4899, #db2777);
+  background-size: cover;
+  background-position: center;
+  color: white;
+  overflow: hidden;
+}
+
+/* Hero content (text + button) */
+.hero-content {
+  background: rgba(255, 255, 255, 0.1); /* light overlay */
+  padding: 2rem;
+  border-radius: 15px;
+  backdrop-filter: blur(5px);
+  z-index: 2;
+  animation: fadeInUp 1.5s ease forwards;
+}
+
+.hero-content h1 {
+  font-family: 'Abhaya Libre ExtraBold', serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  margin-bottom: 1rem;
+  text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.sub-text {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+  color: #fef2f8;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+/* CTA Button */
+.btn-get-started {
+  display: inline-block;
+  margin-top: 1.5rem;
+  background: #ffffff;
+  color: #db2777;
+  font-weight: 700;
+  padding: 0.9rem 2rem;
+  border-radius: 50px;
+  text-decoration: none;
+  box-shadow: 0 6px 15px rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+.btn-get-started:hover {
+  background: #db2777;
+  color: white;
+  transform: translateY(-3px);
+}
+
+/* Smooth animation */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Gray background for rest of page */
+body {
+  margin: 0;
+  font-family: 'Quicksand', sans-serif;
+}
+
+section + section, main, div {
+  background-color: #f3f4f6; /* light gray for below sections */
+}

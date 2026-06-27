@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Diabetes Visualization</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a2e8bfb40b.js" crossorigin="anonymous"></script>
+
+  <style>
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: #f9fafc;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      inset: 0;
+      background-color: rgba(0,0,0,0.85);
+      justify-content: center;
+      align-items: center;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .modal-content {
+      max-width: 90%;
+      max-height: 85vh;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.2);
+    }
+
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: white;
+      font-size: 32px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+    .close:hover {
+      color: #ff5c5c;
+    }
+
+    .download-icon {
+      position: absolute;
+      top: 20px;
+      left: 30px;
+      color: white;
+      font-size: 28px;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+    .download-icon:hover {
+      color: #5cd65c;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col items-center justify-start">
+
+  <!-- ✅ Navbar -->
+  <nav class="bg-purple-700 text-white py-3 px-8 flex justify-between items-center shadow-md w-full">
+    <div class="text-2xl font-bold">PreDiaBet</div>
+    <ul class="flex gap-6">
+      <li><a href="/" class="hover:text-yellow-300">Home</a></li>
+      <li><a href="/prediction" class="hover:text-yellow-300">Prediction</a></li>
+      <li><a href="/data-info" class="hover:text-yellow-300">Data Info</a></li>
+      <li><a href="/visualization" class="hover:text-yellow-300 font-semibold underline">Visualization</a></li>
+      <li><a href="/contact" class="hover:text-yellow-300">Contact</a></li>
+      <li><a href="/faq" class="hover:text-yellow-300">FAQ</a></li>
+    </ul>
+  </nav>
+<body class="min-h-screen flex flex-col items-center justify-start">
+
+  <div class="container w-[95%] mx-auto py-12 text-center">
+    <h1 class="text-4xl font-bold text-indigo-600 border-b-4 border-indigo-600 inline-block pb-2">
+      Diabetes Visualization
+    </h1>
+
+    <!-- Responsive Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mt-10">
+
+      <!-- Age Plot -->
+      <div class="card bg-white p-6 rounded-2xl shadow-lg hover:scale-105 transition-transform cursor-pointer"
+           onclick="openModal('{{ url_for('static', filename='assets/plots/age_plot.png') }}')">
+        <h2 class="text-indigo-600 font-semibold text-xl mb-3">Age Plot</h2>
+        <img src="{{ url_for('static', filename='assets/plots/age_plot.png') }}" alt="Age Plot"
+             class="w-full h-64 object-contain rounded-lg" />
+        <p class="text-gray-600 mt-2">Age distribution and diabetes occurrence.</p>
+      </div>
+
+      <!-- BMI Plot -->
+      <div class="card bg-white p-6 rounded-2xl shadow-lg hover:scale-105 transition-transform cursor-pointer"
+           onclick="openModal('{{ url_for('static', filename='assets/plots/BMI_plot.png') }}')">
+        <h2 class="text-indigo-600 font-semibold text-xl mb-3">BMI Plot</h2>
+        <img src="{{ url_for('static', filename='assets/plots/BMI_plot.png') }}" alt="BMI Plot"
+             class="w-full h-64 object-contain rounded-lg" />
+        <p class="text-gray-600 mt-2">Relationship between BMI and diabetes risk.</p>
+      </div>
+
+      <!-- Blood Pressure Plot -->
+      <div class="card bg-white p-6 rounded-2xl shadow-lg hover:scale-105 transition-transform cursor-pointer"
+           onclick="openModal('{{ url_for('static', filename='assets/plots/bp_plot.png') }}')">
+        <h2 class="text-indigo-600 font-semibold text-xl mb-3">Blood Pressure Plot</h2>
+        <img src="{{ url_for('static', filename='assets/plots/bp_plot.png') }}" alt="BP Plot"
+             class="w-full h-64 object-contain rounded-lg" />
+        <p class="text-gray-600 mt-2">Blood Pressure variation across diabetic and non-diabetic groups.</p>
+      </div>
+
+      <!-- Glucose Plot -->
+      <div class="card bg-white p-6 rounded-2xl shadow-lg hover:scale-105 transition-transform cursor-pointer"
+           onclick="openModal('{{ url_for('static', filename='assets/plots/glucose_plot.png') }}')">
+        <h2 class="text-indigo-600 font-semibold text-xl mb-3">Glucose Plot</h2>
+        <img src="{{ url_for('static', filename='assets/plots/glucose_plot.png') }}" alt="Glucose Plot"
+             class="w-full h-64 object-contain rounded-lg" />
+        <p class="text-gray-600 mt-2">Glucose level distribution among patients.</p>
+      </div>
+
+      <!-- Add your other cards below (KMeans, Dendrogram, etc.) with same structure -->
+
+<!-- KMeans 2D -->
+      <div class="card bg-white p-6 rounded-2xl shadow-lg hover:scale-105 transition-transform cursor-pointer" onclick="openModal('{{ url_for('static', filename='assets/plots/k-means(top-down).png') }}')">
+        <h2 class="text-indigo-600 font-semibold text-xl mb-3">K-Means Clustering (2D)</h2>
+        <img src="{{ url_for('static', filename='assets/plots/k-means(top-down).png') }}" alt="KMeans 2D" class="w-full h-64 object-contain rounded-lg"/>
+        <p class="text-gray-600 mt-2">2D K-Means clustering showing Glucose vs BMI distribution.</p>
+      </div> 
+
+<!-- KMeans 3D -->
+<div class="card bg-white p-6 rounded-2xl shadow-lg hover:scale-105 transition-transform cursor-pointer"
+     onclick="openModal('{{ url_for('static', filename='assets/plots/3d_clustering.png') }}')">
+  <h2 class="text-indigo-600 font-semibold text-xl mb-3">K-Means Clustering (3D)</h2>
+  <img src="{{ url_for('static', filename='assets/plots/3d_clustering.png') }}" 
+       alt="KMeans 3D" 
+       class="w-full h-64 object-contain rounded-lg" />
+  <p class="text-gray-600 mt-2">3D visualization of clustering by Glucose, BMI, and Age.</p>
+</div>
+
+
+<!-- Hierarchical -->
+<div class="card bg-white p-6 rounded-2xl shadow-lg hover:scale-105 transition-transform cursor-pointer"
+     onclick="openModal('{{ url_for('static', filename='assets/plots/hierarchical_clustering.png') }}')">
+  <h2 class="text-indigo-600 font-semibold text-xl mb-3">Hierarchical Clustering</h2>
+  <img src="{{ url_for('static', filename='assets/plots/hierarchical_clustering.png') }}" 
+       alt="Hierarchical Clustering" 
+       class="w-full h-64 object-contain rounded-lg" />
+  <p class="text-gray-600 mt-2">
+    Hierarchical clustering of patient data based on glucose and BMI.
+  </p>
+</div>
+
+
+<!-- Dendrogram -->
+<div class="card bg-white p-6 rounded-2xl shadow-lg hover:scale-105 transition-transform cursor-pointer"
+     onclick="openModal('{{ url_for('static', filename='assets/plots/dendrogram.png') }}')">
+  <h2 class="text-indigo-600 font-semibold text-xl mb-3">Dendrogram</h2>
+  <img src="{{ url_for('static', filename='assets/plots/dendrogram.png') }}" 
+       alt="Dendrogram" 
+       class="w-full h-64 object-contain rounded-lg" />
+  <p class="text-gray-600 mt-2">
+    Dendrogram representation of hierarchical relationships.
+  </p>
+</div>
+
+
+<!-- DPF -->
+<div class="card bg-white p-6 rounded-2xl shadow-lg hover:scale-105 transition-transform cursor-pointer"
+     onclick="openModal('{{ url_for('static', filename='assets/plots/dpf_plot.png') }}')">
+  <h2 class="text-indigo-600 font-semibold text-xl mb-3">
+    Diabetes Pedigree Function Plot
+  </h2>
+  <img src="{{ url_for('static', filename='assets/plots/dpf_plot.png') }}" 
+       alt="DPF Plot" 
+       class="w-full h-64 object-contain rounded-lg" />
+  <p class="text-gray-600 mt-2">
+    Shows hereditary influence on diabetes probability.
+  </p>
+</div>
+
+
+<!-- CF -->
+<div class="card bg-white p-6 rounded-2xl shadow-lg hover:scale-105 transition-transform cursor-pointer"
+     onclick="openModal('{{ url_for('static', filename='assets/plots/cf.png') }}')">
+  <h2 class="text-indigo-600 font-semibold text-xl mb-3">
+    Cystic Fibrosis Plot
+  </h2>
+  <img src="{{ url_for('static', filename='assets/plots/cf.png') }}" 
+       alt="CF Plot" 
+       class="w-full h-64 object-contain rounded-lg" />
+  <p class="text-gray-600 mt-2">
+    Shows correlation of Cystic Fibrosis with diabetes trends.
+  </p>
+</div>
+
+<!-- Heatmap -->
+<div class="card bg-white p-6 rounded-2xl shadow-lg hover:scale-105 transition-transform cursor-pointer"
+     onclick="openModal('{{ url_for('static', filename='assets/plots/heatmap_2.png') }}')">
+  <h2 class="text-indigo-600 font-semibold text-xl mb-3">
+    Cluster-wise Feature Mean (Heatmap)
+  </h2>
+  <img src="{{ url_for('static', filename='assets/plots/heatmap_2.png') }}" 
+       alt="Heatmap Plot" 
+       class="w-full h-64 object-contain rounded-lg" />
+  <p class="text-gray-600 mt-2">
+    Heatmap showing the average values of Glucose, BMI, Age, and Blood Pressure
+    across each hierarchical cluster.
+  </p>
+</div>
+
+
+<!-- Pairplot -->
+<div class="card bg-white p-6 rounded-2xl shadow-lg hover:scale-105 transition-transform cursor-pointer"
+     onclick="openModal('{{ url_for('static', filename='assets/plots/pairplot.png') }}')">
+  <h2 class="text-indigo-600 font-semibold text-xl mb-3">
+    Pairplot - Hierarchical Clustering Patterns
+  </h2>
+  <img src="{{ url_for('static', filename='assets/plots/pairplot.png') }}" 
+       alt="Pairplot" 
+       class="w-full h-64 object-contain rounded-lg" />
+  <p class="text-gray-600 mt-2">
+    A pairplot visualizes pairwise relationships between multiple numerical features in the dataset.
+  </p>
+</div>
+
+
+<div class="card bg-white p-6 rounded-2xl shadow-lg hover:scale-105 transition-transform cursor-pointer"
+     onclick="openModal('{{ url_for('static', filename='assets/plots/bivarient.png') }}')">
+  <h2 class="text-indigo-600 font-semibold text-xl mb-3">
+    Bivariate Analysis
+  </h2>
+  <img src="{{ url_for('static', filename='assets/plots/bivarient.png') }}" 
+       alt="Bivariate Analysis Plot" 
+       class="w-full h-64 object-contain rounded-lg" />
+  <p class="text-gray-600 mt-2">
+    This plot shows relationships between two variables to understand how they interact.
+  </p>
+</div>
+
+
+<div class="card bg-white p-6 rounded-2xl shadow-lg hover:scale-105 transition-transform cursor-pointer"
+     onclick="openModal('{{ url_for('static', filename='assets/plots/univariate.png') }}')">
+  <h2 class="text-indigo-600 font-semibold text-xl mb-3">Univariate Analysis</h2>
+  <img src="{{ url_for('static', filename='assets/plots/univariate.png') }}" 
+       alt="Univariate Analysis" 
+       class="w-full h-64 object-contain rounded-lg" />
+  <p class="text-gray-600 mt-2">Distribution of each feature in the dataset.</p>
+</div>
+
+
+
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="imageModal" class="modal">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <a id="downloadLink" download>
+      <i class="fas fa-download download-icon"></i>
+    </a>
+    <img class="modal-content" id="modalImg" alt="Visualization">
+  </div>
+
+  <script>
+    function openModal(src) {
+      const modal = document.getElementById("imageModal");
+      const modalImg = document.getElementById("modalImg");
+      const downloadLink = document.getElementById("downloadLink");
+      modal.style.display = "flex";
+      modalImg.src = src;
+      downloadLink.href = src;
+    }
+
+    function closeModal() {
+      document.getElementById("imageModal").style.display = "none";
+    }
+
+    window.onclick = function(event) {
+      const modal = document.getElementById("imageModal");
+      if (event.target === modal) modal.style.display = "none";
+    };
+  </script>
+
+</body>
+</html>

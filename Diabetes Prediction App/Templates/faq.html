@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FAQ - PreDiaBet</title>
+
+    <!-- ✅ Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- ✅ Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        font-family: "Quicksand", sans-serif;
+      }
+      .rotate-180 {
+        transform: rotate(180deg);
+      }
+    </style>
+  </head>
+
+  <body
+    class="bg-gradient-to-b from-indigo-100 to-white dark:from-gray-900 dark:to-gray-800 min-h-screen"
+  >
+    <!-- ✅ Section -->
+    <section class="relative z-20 overflow-hidden py-20">
+      <div class="container mx-auto px-6">
+        <!-- Header -->
+        <div class="mb-12 text-center">
+          <span
+            class="mb-2 block text-2xl font-semibold text-indigo-600 dark:text-indigo-400"
+          >
+            FAQ
+          </span>
+          <h2
+            class="mb-4 text-4xl font-bold text-gray-800 dark:text-white tracking-wide"
+          >
+            Any Questions? Look Here
+          </h2>
+          <p class="mx-auto max-w-3xl text-gray-500 dark:text-gray-300">
+            Some of the frequently asked questions
+          </p>
+        </div>
+
+        <!-- FAQ Grid -->
+        <div class="-mx-4 flex flex-wrap justify-center">
+          <!-- Left Column -->
+          <div class="w-full px-4 lg:w-1/2">
+            
+            <!-- Q1 -->
+            <div class="faq-item mb-8 w-full rounded-lg bg-white p-6 shadow-md dark:bg-gray-700 sm:p-8">
+              <button class="faq-btn flex w-full items-center justify-between rounded-md p-4 text-left transition-all duration-300 ease-in-out hover:bg-gray-100 dark:hover:bg-gray-600">
+                <div class="flex items-center">
+                  <div class="mr-4 flex h-8 w-8 items-center justify-center rounded-full bg-indigo-600 text-white">
+                    <svg class="faq-icon fill-current transition-transform duration-300" width="17" height="10" viewBox="0 0 17 10">
+                      <path d="M7.28687 8.43257L7.29496 8.43985C7.62576 8.73124 8.02464 8.86001 8.41472 8.86001C8.83092 8.86001 9.22376 8.69083 9.53447 8.41713L9.54184 8.41052L15.7631 2.70784L15.7691 2.70231L15.7749 2.69659C16.0981 2.38028 16.1985 1.80579 15.7981 1.41393C15.4803 1.1028 14.9167 1.00854 14.5249 1.38489L8.41472 7.00806L2.29995 1.38063C1.93092 1.07036 1.38469 1.06804 1.03129 1.41393C0.69687 1.79355 0.695778 2.34549 1.0545 2.69659L7.28687 8.43257Z"></path>
+                    </svg>
+                  </div>
+                  <h4 class="text-lg font-semibold text-gray-800 dark:text-white">
+                    What is this Project?
+                  </h4>
+                </div>
+              </button>
+              <div class="faq-content pl-12 mt-4 text-gray-600 dark:text-gray-300 hidden">
+                <p class="text-base leading-relaxed">
+                  Our Diabetes Prediction Website offers a user-friendly platform for individuals to assess their risk of developing diabetes by entering demographic and health data analyzed using machine learning algorithms.
+                </p>
+              </div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="faq-item mb-8 w-full rounded-lg bg-white p-6 shadow-md dark:bg-gray-700 sm:p-8">
+              <button class="faq-btn flex w-full items-center justify-between rounded-md p-4 text-left transition-all duration-300 ease-in-out hover:bg-gray-100 dark:hover:bg-gray-600">
+                <div class="flex items-center">
+                  <div class="mr-4 flex h-8 w-8 items-center justify-center rounded-full bg-indigo-600 text-white">
+                    <svg class="faq-icon fill-current transition-transform duration-300" width="17" height="10" viewBox="0 0 17 10">
+                      <path d="M7.28687 8.43257L7.29496 8.43985C7.62576 8.73124 8.02464 8.86001 8.41472 8.86001C8.83092 8.86001 9.22376 8.69083 9.53447 8.41713L9.54184 8.41052L15.7631 2.70784L15.7691 2.70231L15.7749 2.69659C16.0981 2.38028 16.1985 1.80579 15.7981 1.41393C15.4803 1.1028 14.9167 1.00854 14.5249 1.38489L8.41472 7.00806L2.29995 1.38063C1.93092 1.07036 1.38469 1.06804 1.03129 1.41393C0.69687 1.79355 0.695778 2.34549 1.0545 2.69659L7.28687 8.43257Z"></path>
+                    </svg>
+                  </div>
+                  <h4 class="text-lg font-semibold text-gray-800 dark:text-white">
+                    What is BMI (Body Mass Index)?
+                  </h4>
+                </div>
+              </button>
+              <div class="faq-content pl-12 mt-4 text-gray-600 dark:text-gray-300 hidden">
+                <p class="text-base leading-relaxed">
+                  Body mass index (BMI) is your weight (kg) divided by your height (m²). It helps categorize weight status as underweight, healthy, overweight, or obese.
+                </p>
+              </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="faq-item mb-8 w-full rounded-lg bg-white p-6 shadow-md dark:bg-gray-700 sm:p-8">
+              <button class="faq-btn flex w-full items-center justify-between rounded-md p-4 text-left transition-all duration-300 ease-in-out hover:bg-gray-100 dark:hover:bg-gray-600">
+                <div class="flex items-center">
+                  <div class="mr-4 flex h-8 w-8 items-center justify-center rounded-full bg-indigo-600 text-white">
+                    <svg class="faq-icon fill-current transition-transform duration-300" width="17" height="10" viewBox="0 0 17 10">
+                      <path d="M7.28687 8.43257L7.29496 8.43985C7.62576 8.73124 8.02464 8.86001 8.41472 8.86001C8.83092 8.86001 9.22376 8.69083 9.53447 8.41713L9.54184 8.41052L15.7631 2.70784L15.7691 2.70231L15.7749 2.69659C16.0981 2.38028 16.1985 1.80579 15.7981 1.41393C15.4803 1.1028 14.9167 1.00854 14.5249 1.38489L8.41472 7.00806L2.29995 1.38063C1.93092 1.07036 1.38469 1.06804 1.03129 1.41393C0.69687 1.79355 0.695778 2.34549 1.0545 2.69659L7.28687 8.43257Z"></path>
+                    </svg>
+                  </div>
+                  <h4 class="text-lg font-semibold text-gray-800 dark:text-white">
+                    How to calculate BMI?
+                  </h4>
+                </div>
+              </button>
+              <div class="faq-content pl-12 mt-4 text-gray-600 dark:text-gray-300 hidden">
+                <p class="text-base leading-relaxed">
+                  With the metric system, BMI = weight (kg) ÷ [height (m)]². If height is in cm, divide weight (kg) by height (cm)² and multiply by 10,000.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          
+
+          
+
+          <!-- Right Column -->
+          <div class="w-full px-4 lg:w-1/2">
+
+            <!-- Q4 -->
+            <div class="faq-item mb-8 w-full rounded-lg bg-white p-6 shadow-md dark:bg-gray-700 sm:p-8">
+              <button class="faq-btn flex w-full items-center justify-between rounded-md p-4 text-left transition-all duration-300 ease-in-out hover:bg-gray-100 dark:hover:bg-gray-600">
+                <div class="flex items-center">
+                  <div class="mr-4 flex h-8 w-8 items-center justify-center rounded-full bg-indigo-600 text-white">
+                    <svg class="faq-icon fill-current transition-transform duration-300" width="17" height="10" viewBox="0 0 17 10">
+                      <path d="M7.28687 8.43257L7.29496 8.43985C7.62576 8.73124 8.02464 8.86001 8.41472 8.86001C8.83092 8.86001 9.22376 8.69083 9.53447 8.41713L9.54184 8.41052L15.7631 2.70784L15.7691 2.70231L15.7749 2.69659C16.0981 2.38028 16.1985 1.80579 15.7981 1.41393C15.4803 1.1028 14.9167 1.00854 14.5249 1.38489L8.41472 7.00806L2.29995 1.38063C1.93092 1.07036 1.38469 1.06804 1.03129 1.41393C0.69687 1.79355 0.695778 2.34549 1.0545 2.69659L7.28687 8.43257Z"></path>
+                    </svg>
+                  </div>
+                  <h4 class="text-lg font-semibold text-gray-800 dark:text-white">
+                    What is DPF (Diabetes Pedigree Function)?
+                  </h4>
+                </div>
+              </button>
+              <div class="faq-content pl-12 mt-4 text-gray-600 dark:text-gray-300 hidden">
+                <p class="text-base leading-relaxed">
+                  DPF stands for Diabetes Pedigree Function. It assesses hereditary risk based on family history. A higher DPF value indicates a stronger genetic link.
+                </p>
+              </div>
+            </div>
+
+            <!-- Q5 -->
+            <div class="faq-item mb-8 w-full rounded-lg bg-white p-6 shadow-md dark:bg-gray-700 sm:p-8">
+              <button class="faq-btn flex w-full items-center justify-between rounded-md p-4 text-left transition-all duration-300 ease-in-out hover:bg-gray-100 dark:hover:bg-gray-600">
+                <div class="flex items-center">
+                  <div class="mr-4 flex h-8 w-8 items-center justify-center rounded-full bg-indigo-600 text-white">
+                    <svg class="faq-icon fill-current transition-transform duration-300" width="17" height="10" viewBox="0 0 17 10">
+                      <path d="M7.28687 8.43257L7.29496 8.43985C7.62576 8.73124 8.02464 8.86001 8.41472 8.86001C8.83092 8.86001 9.22376 8.69083 9.53447 8.41713L9.54184 8.41052L15.7631 2.70784L15.7691 2.70231L15.7749 2.69659C16.0981 2.38028 16.1985 1.80579 15.7981 1.41393C15.4803 1.1028 14.9167 1.00854 14.5249 1.38489L8.41472 7.00806L2.29995 1.38063C1.93092 1.07036 1.38469 1.06804 1.03129 1.41393C0.69687 1.79355 0.695778 2.34549 1.0545 2.69659L7.28687 8.43257Z"></path>
+                    </svg>
+                  </div>
+                  <h4 class="text-lg font-semibold text-gray-800 dark:text-white">
+                    What is Skin Thickness Parameter?
+                  </h4>
+                </div>
+              </button>
+              <div class="faq-content pl-12 mt-4 text-gray-600 dark:text-gray-300 hidden">
+                <p class="text-base leading-relaxed">
+                  Skin Thickness measures triceps skinfold (mm) to estimate body fat percentage. It helps in assessing obesity and metabolic risk.
+                </p>
+              </div>
+            </div>
+
+            <!-- Q6 -->
+            <div class="faq-item mb-8 w-full rounded-lg bg-white p-6 shadow-md dark:bg-gray-700 sm:p-8">
+              <button class="faq-btn flex w-full items-center justify-between rounded-md p-4 text-left transition-all duration-300 ease-in-out hover:bg-gray-100 dark:hover:bg-gray-600">
+                <div class="flex items-center">
+                  <div class="mr-4 flex h-8 w-8 items-center justify-center rounded-full bg-indigo-600 text-white">
+                    <svg class="faq-icon fill-current transition-transform duration-300" width="17" height="10" viewBox="0 0 17 10">
+                      <path d="M7.28687 8.43257L7.29496 8.43985C7.62576 8.73124 8.02464 8.86001 8.41472 8.86001C8.83092 8.86001 9.22376 8.69083 9.53447 8.41713L9.54184 8.41052L15.7631 2.70784L15.7691 2.70231L15.7749 2.69659C16.0981 2.38028 16.1985 1.80579 15.7981 1.41393C15.4803 1.1028 14.9167 1.00854 14.5249 1.38489L8.41472 7.00806L2.29995 1.38063C1.93092 1.07036 1.38469 1.06804 1.03129 1.41393C0.69687 1.79355 0.695778 2.34549 1.0545 2.69659L7.28687 8.43257Z"></path>
+                    </svg>
+                  </div>
+                  <h4 class="text-lg font-semibold text-gray-800 dark:text-white">
+                    What is Blood Pressure?
+                  </h4>
+                </div>
+              </button>
+              <div class="faq-content pl-12 mt-4 text-gray-600 dark:text-gray-300 hidden">
+                <p class="text-base leading-relaxed">
+                  Blood pressure measures the force of blood against artery walls. It's expressed as systolic/diastolic (e.g., 120/80 mmHg). High pressure can indicate hypertension.
+                </p>
+              </div>
+            </div>
+
+            
+           
+          </div>
+        </div>
+      </div>
+
+      <!-- ✅ Background SVG -->
+      <div class="absolute bottom-0 right-0 z-[-1]">
+        <svg width="1440" height="886" viewBox="0 0 1440 886" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path opacity="0.5" d="M193.307 -273.321L1480.87 1014.24L1121.85 1373.26C1121.85 1373.26 731.745 983.231 478.513 729.927C225.976 477.317 -165.714 85.6993 -165.714 85.6993L193.307 -273.321Z" fill="url(#paint0_linear)"/>
+          <defs>
+            <linearGradient id="paint0_linear" x1="1308.65" y1="1142.58" x2="602.827" y2="-418.681" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#3056D3" stop-opacity="0.36" />
+              <stop offset="1" stop-color="#F5F2FD" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ✅ FAQ Toggle Script -->
+    <script>
+      document.querySelectorAll(".faq-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const content = btn.nextElementSibling;
+          const icon = btn.querySelector(".faq-icon");
+          content.classList.toggle("hidden");
+          icon.classList.toggle("rotate-180");
+        });
+      });
+    </script>
+  </body>
+</html>
